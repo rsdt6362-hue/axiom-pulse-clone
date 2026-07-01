@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  img {
+    content-visibility: auto;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ── Shimmer: vertical top-to-bottom sweep across entire column ── */
+  .shimmer-column {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-column::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    transform: translateY(-100%);
+    background: linear-gradient(180deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.02) 15%,
+        rgba(255, 255, 255, 0.055) 40%,
+        rgba(255, 255, 255, 0.055) 60%,
+        rgba(255, 255, 255, 0.02) 85%,
+        transparent 100%);
+    animation: shimmer-vertical 1.4s ease-in-out infinite;
+    will-change: transform;
+    pointer-events: none;
+  }
+
+  @keyframes shimmer-vertical {
+    0% {
+      transform: translateY(-100%);
+    }
+
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  /* Container-level shimmer for wrapping skeleton groups (header, toolbar) */
+  .animate-shimmer-container {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .animate-shimmer-container::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.025) 25%,
+        rgba(255, 255, 255, 0.05) 50%,
+        rgba(255, 255, 255, 0.025) 75%,
+        transparent 100%);
+    animation: shimmer-horizontal 1.6s ease-in-out infinite;
+    will-change: transform;
+    pointer-events: none;
+  }
+
+  @keyframes shimmer-horizontal {
+    0% {
+      transform: translateX(-100%);
+    }
+
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Legacy pulse kept as fallback */
+  .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    will-change: opacity;
+  }
+
+  .content-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 500px;
+  }
+
+  .gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
